@@ -39,7 +39,7 @@ jobs:
         run: |
           S="$HOME/job/spec.json"; sed -i "s#/Users/crossaihub#$HOME#g" "$S"
           OUT=$(python3 -c "import json;print(json.load(open('$S'))['out'])"); mkdir -p "$(dirname "$OUT")"
-          cp scripts/shorts/film.py scripts/shorts/story_short.py "$HOME/job/"
+          cp scripts/shorts/film.py scripts/shorts/story_short.py scripts/shorts/cta_icons.py "$HOME/job/"
           time python3 -u "$HOME/job/story_short.py" "$S"
           mkdir -p out && cp "$OUT" "out/$JOB.mp4" && cp "${OUT%.mp4}"_frame_*.jpg out/ 2>/dev/null || true
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 "out/$JOB.mp4"
